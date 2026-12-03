@@ -34,19 +34,25 @@ Paid fraud services catch this, but they cost a yearly or monthly fee and send y
 - A daily cron job deletes scores older than 180 days and failed attempts older than 30 days.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Order Fraud Hold for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Order Fraud Hold for Magento 2: Settings](docs/settings.png)
-*Settings*
+![Order Fraud Hold for Magento 2: Master switch, flag and hold settings](docs/settings.png)
+*Master switch, flag and hold settings* After install the module is off. Once on, it flags orders at score 50 with a private comment, holding stays off until you switch it on, and each rule adds its own points.
 
-![Order Fraud Hold for Magento 2: Review flagged](docs/review-flagged.png)
-*Review flagged*
+![Order Fraud Hold for Magento 2: Flagged orders with their reasons](docs/review-flagged.png)
+*Flagged orders with their reasons* Fraud Hold Review lists every order at or above the flag score, with the email, IP, total, score, what the module did and each rule that added points.
 
-![Order Fraud Hold for Magento 2: Orders grid fraud score](docs/orders-grid-fraud-score.png)
-*Orders grid fraud score*
+![Order Fraud Hold for Magento 2: Fraud Score in the orders grid](docs/orders-grid-fraud-score.png)
+*Fraud Score in the orders grid* A Fraud Score column is added to Sales, Orders. Sort by it to see the riskiest orders first, next to their status.
 
-![Order Fraud Hold for Magento 2: Held order comment](docs/held-order-comment.png)
-*Held order comment*
+![Order Fraud Hold for Magento 2: A held order explains itself](docs/held-order-comment.png)
+*A held order explains itself* The module puts the order on hold and leaves a private comment with the score, both thresholds and the reasons, so whoever opens it knows what to check before clicking Unhold.
 
 ![Order Fraud Hold for Magento 2, step by step](docs/flow.gif)
 
