@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="mconnect_order_fraud_score" resource="sales" engine="innodb" comment="M-Connect Order Fraud Score">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" identity="false" comment="Order ID"/>
+        <column xsi:type="varchar" name="increment_id" nullable="false" length="50" default="" comment="Order Increment ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" identity="false" comment="Store ID"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="true" identity="false" comment="Quote ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" identity="false" comment="Customer ID"/>
+        <column xsi:type="varchar" name="customer_email" nullable="false" length="255" default="" comment="Customer Email Lower Case"/>
+        <column xsi:type="varchar" name="ip" nullable="false" length="45" default="" comment="Customer IP"/>
+        <column xsi:type="decimal" name="base_grand_total" scale="4" precision="20" unsigned="false" nullable="false" default="0" comment="Base Grand Total"/>
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" identity="false" default="0" comment="0 Waiting 1 Scored 2 Error"/>
+        <column xsi:type="smallint" name="score" unsigned="true" nullable="true" identity="false" comment="Score"/>
+        <column xsi:type="varchar" name="action" nullable="false" length="20" default="" comment="Action Taken"/>
+        <column xsi:type="text" name="reasons" nullable="true" comment="Reasons"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Queued At"/>
+        <column xsi:type="timestamp" name="scored_at" on_update="false" nullable="true" comment="Scored At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MCONNECT_ORDER_FRAUD_SCORE_ORDER_ID">
+            <column name="order_id"/>
+        </constraint>
+        <index referenceId="MCONNECT_ORDER_FRAUD_SCORE_STATUS_ENTITY_ID" indexType="btree">
+            <column name="status"/>
+            <column name="entity_id"/>
+        </index>
+        <index referenceId="MCONNECT_ORDER_FRAUD_SCORE_IP_CREATED_AT" indexType="btree">
+            <column name="ip"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_ORDER_FRAUD_SCORE_CUSTOMER_EMAIL_CREATED_AT" indexType="btree">
+            <column name="customer_email"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_ORDER_FRAUD_SCORE_SCORE" indexType="btree">
+            <column name="score"/>
+        </index>
+        <index referenceId="MCONNECT_ORDER_FRAUD_SCORE_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="mconnect_order_fraud_attempt" resource="sales" engine="innodb" comment="M-Connect Order Fraud Failed Attempt">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="true" identity="false" comment="Quote ID"/>
+        <column xsi:type="varchar" name="customer_email" nullable="false" length="255" default="" comment="Customer Email Lower Case"/>
+        <column xsi:type="varchar" name="ip" nullable="false" length="45" default="" comment="Customer IP"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="MCONNECT_ORDER_FRAUD_ATTEMPT_QUOTE_ID_CREATED_AT" indexType="btree">
+            <column name="quote_id"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_ORDER_FRAUD_ATTEMPT_IP_CREATED_AT" indexType="btree">
+            <column name="ip"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_ORDER_FRAUD_ATTEMPT_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="sales_order_grid" resource="sales" comment="Sales Flat Order Grid">
+        <column xsi:type="smallint" name="mconnect_fraud_score" unsigned="true" nullable="true" identity="false" comment="M-Connect Fraud Score"/>
+    </table>
+</schema>

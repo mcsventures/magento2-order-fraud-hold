@@ -1,0 +1,22 @@
+<!--@subject {{trans "Order fraud review: #%increment_id (score %score)" increment_id=$increment_id score=$score}} @-->
+<!--@vars {
+"var increment_id":"Order Number",
+"var score":"Fraud Score",
+"var action":"What Happened",
+"var reasons":"Reasons",
+"var email":"Customer Email",
+"var ip":"Customer IP"
+} @-->
+
+<p>{{trans "An order on your store reached the fraud score you set in Order Fraud Hold."}}</p>
+
+<table cellpadding="4" cellspacing="0" border="0">
+    <tr><td><strong>{{trans "Order"}}</strong></td><td>#{{var increment_id|escape}}</td></tr>
+    <tr><td><strong>{{trans "Score"}}</strong></td><td>{{var score|escape}}</td></tr>
+    <tr><td><strong>{{trans "What happened"}}</strong></td><td>{{var action|escape}}</td></tr>
+    <tr><td><strong>{{trans "Reasons"}}</strong></td><td>{{var reasons|escape}}</td></tr>
+    <tr><td><strong>{{trans "Customer email"}}</strong></td><td>{{var email|escape}}</td></tr>
+    <tr><td><strong>{{trans "Customer IP"}}</strong></td><td>{{var ip|escape}}</td></tr>
+</table>
+
+<p>{{trans "Open Sales > Orders in your Magento admin, search for the order number and read the comment on the order. If the order is fine, use Unhold on the order page."}}</p>

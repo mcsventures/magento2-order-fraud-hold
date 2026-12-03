@@ -1,0 +1,54 @@
+{
+    "mconnect_order_fraud_score": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "increment_id": true,
+            "store_id": true,
+            "quote_id": true,
+            "customer_id": true,
+            "customer_email": true,
+            "ip": true,
+            "base_grand_total": true,
+            "status": true,
+            "score": true,
+            "action": true,
+            "reasons": true,
+            "created_at": true,
+            "scored_at": true
+        },
+        "index": {
+            "MCONNECT_ORDER_FRAUD_SCORE_STATUS_ENTITY_ID": true,
+            "MCONNECT_ORDER_FRAUD_SCORE_IP_CREATED_AT": true,
+            "MCONNECT_ORDER_FRAUD_SCORE_CUSTOMER_EMAIL_CREATED_AT": true,
+            "MCONNECT_ORDER_FRAUD_SCORE_SCORE": true,
+            "MCONNECT_ORDER_FRAUD_SCORE_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MCONNECT_ORDER_FRAUD_SCORE_ORDER_ID": true
+        }
+    },
+    "mconnect_order_fraud_attempt": {
+        "column": {
+            "entity_id": true,
+            "quote_id": true,
+            "customer_email": true,
+            "ip": true,
+            "created_at": true
+        },
+        "index": {
+            "MCONNECT_ORDER_FRAUD_ATTEMPT_QUOTE_ID_CREATED_AT": true,
+            "MCONNECT_ORDER_FRAUD_ATTEMPT_IP_CREATED_AT": true,
+            "MCONNECT_ORDER_FRAUD_ATTEMPT_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "mconnect_fraud_score": true
+        }
+    }
+}

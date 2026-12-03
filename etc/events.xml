@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_model_service_quote_submit_success">
+        <observer name="mconnect_order_fraud_hold_queue" instance="Mconnect\OrderFraudHold\Observer\QueueOrder"/>
+    </event>
+    <event name="checkout_submit_all_after">
+        <observer name="mconnect_order_fraud_hold_queue_multishipping" instance="Mconnect\OrderFraudHold\Observer\QueueMultishippingOrders"/>
+    </event>
+    <event name="sales_model_service_quote_submit_failure">
+        <observer name="mconnect_order_fraud_hold_failed_attempt" instance="Mconnect\OrderFraudHold\Observer\RecordFailedAttempt"/>
+    </event>
+</config>

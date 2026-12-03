@@ -1,0 +1,103 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\OrderFraudHold\ViewModel\Review $viewModel */
+$viewModel = $block->getData('view_model');
+$filter = $viewModel->getFilter();
+$page = $viewModel->getCurrentPage();
+$lastPage = $viewModel->getLastPage();
+$total = $viewModel->getTotal();
+$rows = $viewModel->getRows();
+?>
+<?php if (!$viewModel->isModuleEnabled()): ?>
+    <div class="message message-warning">
+        <div><?= $escaper->escapeHtml(__('Order Fraud Hold is disabled. New orders are not scored. Enable it in Stores > Configuration > M-Connect Media > Order Fraud Hold.')) ?></div>
+    </div>
+<?php endif; ?>
+<div class="admin__data-grid-header">
+    <p>
+        <?= $escaper->escapeHtml(__('Flag at score %1.', $viewModel->getFlagThreshold())) ?>
+        <?php if ($viewModel->isHoldEnabled()): ?>
+            <?= $escaper->escapeHtml(__('Hold at score %1.', $viewModel->getHoldThreshold())) ?>
+        <?php else: ?>
+            <?= $escaper->escapeHtml(__('Automatic hold is off.')) ?>
+        <?php endif; ?>
+    </p>
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Show:')) ?></strong>
+        <?php foreach ($viewModel->getFilterLabels() as $value => $label): ?>
+            <?php if ($filter === $value): ?>
+                <strong><?= $escaper->escapeHtml($label) ?></strong>
+            <?php else: ?>
+                <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1, (string)$value)) ?>"><?= $escaper->escapeHtml($label) ?></a>
+            <?php endif; ?>
+            &nbsp;
+        <?php endforeach; ?>
+        &nbsp;|&nbsp; <?= $escaper->escapeHtml(__('%1 orders', $total)) ?>
+    </p>
+</div>
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Placed')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Order')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Email')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('IP Address')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Total (Base)')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Score')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Action')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Reasons')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$total): ?>
+            <tr class="data-grid-tr-no-data">
+                <td class="empty-text" colspan="8"><?= $escaper->escapeHtml(__('No orders in this list.')) ?></td>
+            </tr>
+        <?php else: ?>
+            <?php foreach ($rows as $row): ?>
+                <?php
+                $score = $row->getData('score');
+                $action = (string)$row->getData('action');
+                ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($viewModel->formatDate($row->getData('created_at'))) ?></td>
+                    <td>
+                        <a href="<?= $escaper->escapeUrl($viewModel->getOrderUrl((int)$row->getData('order_id'))) ?>">
+                            <?= $escaper->escapeHtml((string)$row->getData('increment_id')) ?>
+                        </a>
+                    </td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('customer_email')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('ip')) ?></td>
+                    <td><?= $escaper->escapeHtml(number_format((float)$row->getData('base_grand_total'), 2)) ?></td>
+                    <td>
+                        <?php if ($score === null): ?>
+                            -
+                        <?php elseif ((int)$score >= $viewModel->getFlagThreshold()): ?>
+                            <span class="grid-severity-critical"><span><?= $escaper->escapeHtml((string)$score) ?></span></span>
+                        <?php else: ?>
+                            <span class="grid-severity-notice"><span><?= $escaper->escapeHtml((string)$score) ?></span></span>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= $escaper->escapeHtml($viewModel->getActionLabel($action)) ?></td>
+                    <td><?= nl2br($escaper->escapeHtml((string)$row->getData('reasons'))) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php if ($lastPage > 1): ?>
+    <div class="admin__data-grid-pager-wrap">
+        <?php if ($page > 1): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1)) ?>"><?= $escaper->escapeHtml(__('First')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page - 1)) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        &nbsp;<?= $escaper->escapeHtml(__('Page %1 of %2', $page, $lastPage)) ?>&nbsp;
+        <?php if ($page < $lastPage): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page + 1)) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($lastPage)) ?>"><?= $escaper->escapeHtml(__('Last')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

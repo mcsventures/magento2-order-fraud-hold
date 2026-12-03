@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mconnect_OrderFraudHold::review" title="Fraud Hold Review" translate="title" module="Mconnect_OrderFraudHold" sortOrder="80" parent="Magento_Sales::sales_operation" action="mconnect_fraudhold/review/index" resource="Mconnect_OrderFraudHold::review"/>
+    </menu>
+</config>

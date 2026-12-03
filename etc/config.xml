@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_order_fraud_hold>
+            <general>
+                <enabled>0</enabled>
+                <score_admin_orders>0</score_admin_orders>
+                <ignore_ips/>
+            </general>
+            <flag>
+                <enabled>1</enabled>
+                <threshold>50</threshold>
+            </flag>
+            <hold>
+                <enabled>0</enabled>
+                <threshold>80</threshold>
+            </hold>
+            <email>
+                <enabled>1</enabled>
+                <notify_flagged>0</notify_flagged>
+                <recipients/>
+                <sender>general</sender>
+            </email>
+            <rule_ip>
+                <enabled>1</enabled>
+                <points>30</points>
+                <limit>3</limit>
+                <hours>24</hours>
+            </rule_ip>
+            <rule_email>
+                <enabled>1</enabled>
+                <points>30</points>
+                <limit>3</limit>
+                <hours>24</hours>
+            </rule_email>
+            <rule_failed>
+                <enabled>1</enabled>
+                <points>30</points>
+                <limit>3</limit>
+                <minutes>60</minutes>
+            </rule_failed>
+            <rule_country>
+                <enabled>1</enabled>
+                <points>20</points>
+            </rule_country>
+            <rule_new_value>
+                <enabled>1</enabled>
+                <points>25</points>
+                <amount>500</amount>
+            </rule_new_value>
+            <rule_disposable>
+                <enabled>1</enabled>
+                <points>40</points>
+                <domains>mailinator.com
+guerrillamail.com
+guerrillamail.net
+sharklasers.com
+grr.la
+10minutemail.com
+temp-mail.org
+tempmail.com
+tempmailo.com
+yopmail.com
+yopmail.net
+trashmail.com
+trashmail.de
+getnada.com
+dispostable.com
+maildrop.cc
+throwawaymail.com
+fakeinbox.com
+mintemail.com
+mohmal.com
+emailondeck.com
+mailnesia.com
+spamgourmet.com
+mytemp.email
+tempr.email
+discard.email
+mailcatch.com
+moakt.com
+burnermail.io
+inboxkitten.com</domains>
+            </rule_disposable>
+            <log>
+                <retention_days>180</retention_days>
+                <attempt_retention_days>30</attempt_retention_days>
+            </log>
+        </mconnect_order_fraud_hold>
+    </default>
+</config>

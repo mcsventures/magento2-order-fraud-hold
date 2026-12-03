@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\OrderFraudHold\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/order_fraud_hold.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\OrderFraudHold\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">order_fraud_hold</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\OrderFraudHold\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Adds the score to sales_order_grid.mconnect_fraud_score whenever Magento refreshes a grid row. -->
+    <virtualType name="Magento\Sales\Model\ResourceModel\Order\Grid" type="Magento\Sales\Model\ResourceModel\Grid">
+        <arguments>
+            <argument name="joins" xsi:type="array">
+                <item name="mconnect_fraud" xsi:type="array">
+                    <item name="table" xsi:type="string">mconnect_order_fraud_score</item>
+                    <item name="origin_column" xsi:type="string">entity_id</item>
+                    <item name="target_column" xsi:type="string">order_id</item>
+                </item>
+            </argument>
+            <argument name="columns" xsi:type="array">
+                <item name="mconnect_fraud_score" xsi:type="string">mconnect_fraud.score</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Mconnect\OrderFraudHold\Model\Processor">
+        <arguments>
+            <argument name="orderGrid" xsi:type="object">Magento\Sales\Model\ResourceModel\Order\Grid</argument>
+            <argument name="logger" xsi:type="object">Mconnect\OrderFraudHold\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\OrderFraudHold\Model\AlertSender">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\OrderFraudHold\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\OrderFraudHold\Model\QueueWriter">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\OrderFraudHold\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\OrderFraudHold\Cron\ProcessQueue">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\OrderFraudHold\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\OrderFraudHold\Cron\CleanLog">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\OrderFraudHold\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\OrderFraudHold\Console\Command\ScoreCommand">
+        <arguments>
+            <argument name="processor" xsi:type="object">Mconnect\OrderFraudHold\Model\Processor\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnectFraudHoldScore" xsi:type="object">Mconnect\OrderFraudHold\Console\Command\ScoreCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
