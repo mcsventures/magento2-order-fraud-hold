@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 - 2026-12-18
+- The Reasons column on the Fraud Hold Review page now escapes each reason line on its own and puts a line break between lines. The page looks the same as before. This removes the unescaped output that the Magento coding standard check reported.
+
 ## 1.0.0 - 2026-12-24
 - First release.
 - Queue each new order (storefront, REST, GraphQL, PayPal Express, multishipping; admin orders optional) in `mconnect_order_fraud_score`. Checkout only does one insert.

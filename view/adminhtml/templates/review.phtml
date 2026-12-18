@@ -81,7 +81,11 @@ $rows = $viewModel->getRows();
                         <?php endif; ?>
                     </td>
                     <td><?= $escaper->escapeHtml($viewModel->getActionLabel($action)) ?></td>
-                    <td><?= nl2br($escaper->escapeHtml((string)$row->getData('reasons'))) ?></td>
+                    <td>
+                        <?php foreach (preg_split('/\r\n|\n\r|\n|\r/', (string)$row->getData('reasons')) as $i => $line): ?>
+                            <?php if ($i > 0): ?><br><?php endif; ?><?= $escaper->escapeHtml($line) ?>
+                        <?php endforeach; ?>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         <?php endif; ?>
