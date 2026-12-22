@@ -70,7 +70,7 @@ Every observer catches its own errors and writes them to `var/log/order_fraud_ho
 - If the cron job was down and an order waited more than 24 hours, it is scored but not flagged or held.
 - Velocity counts and the "new guest" check only know about orders placed after you enabled the module. Registered customers are checked against all their orders in `sales_order`.
 - Failed attempts are counted from Magento's `sales_model_service_quote_submit_failure` event. Cards declined inside a hosted payment form that never reaches Magento are not counted.
-- If your store sits behind a proxy or CDN that Magento does not trust, every order shows the proxy IP. Fix the client IP setup first, or switch the IP rule off. A headless storefront that places every order from one server IP should add that IP to Ignore IP Addresses.
+- If your store sits behind a proxy or CDN that Magento does not trust, every order shows the proxy IP. Fix the client IP setup first, or switch the IP rule off. When you set the client IP header, also pass the exact IP addresses of your proxies as `trustedProxies` to `Magento\Framework\HTTP\PhpEnvironment\RemoteAddress` (ranges are not supported). With only `alternativeHeaders` set, Magento uses the first address in `X-Forwarded-For`, which any visitor can fake, so the IP rule can be bypassed. Block direct access to the web server too, or a visitor can skip the proxy and send the header themselves. A headless storefront that places every order from one server IP should add that IP to Ignore IP Addresses.
 - Scores are a guide. Look at the order before you cancel or refund it.
 
 ## Settings
