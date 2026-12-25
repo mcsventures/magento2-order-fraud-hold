@@ -27,7 +27,7 @@ Paid fraud services catch this, but they cost a yearly or monthly fee and send y
 
 - **Flag** (score 50 or more): adds an order comment such as `Fraud Hold score 60 (flag at 50). Order flagged for review. Reasons: Disposable email domain mailinator.com (+40); Billing country US, shipping country CA (+20).` The comment is not visible to the customer and no customer email is sent.
 - **Hold** (score 80 or more, off by default): puts the order on hold with Magento's own hold action, so it cannot be invoiced or shipped until someone presses Unhold. Only orders in state `new` or `processing` are held.
-- **Admin email** when an order is held, with the order number, score and reasons. Optional email for flagged orders too.
+- **Admin email** when an order is held, with the order number, score, reasons, customer email and IP address. Optional email for flagged orders too.
 - **Fraud Score column** in Sales > Orders, with a number range filter.
 - **Sales > Operations > Fraud Hold Review**: flagged, held, all scored, waiting and error lists, 50 rows per page, each with a link to the order.
 - **CLI**: `bin/magento mconnect:fraud-hold:score` scores waiting orders now; `bin/magento mconnect:fraud-hold:score --order=000000123` shows the score of one order and changes nothing.
@@ -68,7 +68,7 @@ Every observer catches its own errors and writes them to `var/log/order_fraud_ho
 - It does not look anything up outside your server. There is no geo-IP check, no MaxMind and no shared blacklist. All rules use data already in Magento.
 - It does not hold orders in `pending_payment` or `payment_review`. Those get the comment and an action of "hold not possible".
 - If the cron job was down and an order waited more than 24 hours, it is scored but not flagged or held.
-- Velocity counts and the "new guest" check only know about orders placed after you enabled the module. Registered customers are checked against all their orders in `sales_order`.
+- Velocity counts and the "new guest" check only know about orders placed after you enabled the module, and only as far back as "Keep Scores For" (180 days by default). A guest whose last order is older counts as new. Registered customers are checked against all their orders in `sales_order`.
 - Failed attempts are counted from Magento's `sales_model_service_quote_submit_failure` event. Cards declined inside a hosted payment form that never reaches Magento are not counted.
 - If your store sits behind a proxy or CDN that Magento does not trust, every order shows the proxy IP. Fix the client IP setup first, or switch the IP rule off. When you set the client IP header, also pass the exact IP addresses of your proxies as `trustedProxies` to `Magento\Framework\HTTP\PhpEnvironment\RemoteAddress` (ranges are not supported). With only `alternativeHeaders` set, Magento uses the first address in `X-Forwarded-For`, which any visitor can fake, so the IP rule can be bypassed. Block direct access to the web server too, or a visitor can skip the proxy and send the header themselves. A headless storefront that places every order from one server IP should add that IP to Ignore IP Addresses.
 - Scores are a guide. Look at the order before you cancel or refund it.
